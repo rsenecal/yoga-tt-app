@@ -3,12 +3,12 @@ import { Home, Users, Heart, Book, Compass, Flower2 } from 'lucide-react';
 export const CATEGORIES = ['All', 'Standing', 'Inversion', 'Resting', 'Seated', 'Backbend', 'Forward Fold'];
 
 export const NAV_ITEMS = [
-  { id: 'home',       label: 'Dashboard',          icon: Home },
-  { id: 'team',       label: 'Our Teachers',        icon: Users },
-  { id: 'anatomy',    label: 'Anatomy',             icon: Heart },
-  { id: 'philosophy', label: 'Yoga Philosophy',     icon: Book },
-  { id: 'teaching',   label: 'Teaching Guidelines', icon: Compass },
-  { id: 'postures',   label: 'Postures',            icon: Flower2 },
+  { id: 'home',       label: 'Dashboard',          shortLabel: 'Home',       icon: Home },
+  { id: 'team',       label: 'Our Teachers',        shortLabel: 'Teachers',   icon: Users },
+  { id: 'anatomy',    label: 'Anatomy',             shortLabel: 'Anatomy',    icon: Heart },
+  { id: 'philosophy', label: 'Yoga Philosophy',     shortLabel: 'Philosophy', icon: Book },
+  { id: 'teaching',   label: 'Teaching Guidelines', shortLabel: 'Teaching',   icon: Compass },
+  { id: 'postures',   label: 'Postures',            shortLabel: 'Postures',   icon: Flower2 },
 ];
 
 export const FALLBACKS = {

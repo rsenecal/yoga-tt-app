@@ -1,6 +1,6 @@
 'use client';
 
-import { Search, Menu, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 export const TopBar = ({
   title, search, setSearch, showSearch = false,
@@ -17,19 +17,12 @@ export const TopBar = ({
   <header
     className="sticky top-0 z-30 flex items-center justify-between px-6 py-4"
     style={{
-      background: 'var(--warm-white)',
-      borderBottom: '1px solid var(--light-gray)',
+      background: 'var(--card)',
+      borderBottom: '1px solid var(--border)',
     }}
   >
     <div className="flex items-center gap-4">
-      <button
-        className="md:hidden p-2 rounded-lg"
-        style={{ color: 'var(--mid-gray)' }}
-        onClick={() => setMobileOpen(!mobileOpen)}
-      >
-        {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-      </button>
-      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 400, color: 'var(--charcoal)' }}>
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 400, color: 'var(--text-primary)' }}>
         {title}
       </h1>
     </div>
@@ -39,7 +32,7 @@ export const TopBar = ({
           <Search
             size={14}
             className="absolute left-3 top-1/2 -translate-y-1/2"
-            style={{ color: 'var(--sand-dark)' }}
+            style={{ color: 'var(--text-secondary)' }}
           />
           <input
             type="text"
@@ -48,9 +41,9 @@ export const TopBar = ({
             onChange={e => setSearch(e.target.value)}
             className="pl-8 pr-4 py-2 rounded-full text-sm outline-none"
             style={{
-              background: 'var(--cream)',
-              border: '1px solid var(--sand)',
-              color: 'var(--charcoal)',
+              background: 'var(--bg)',
+              border: '1px solid var(--border)',
+              color: 'var(--text-primary)',
               width: 200,
               fontFamily: 'var(--font-body)',
             }}

@@ -14,7 +14,6 @@ export default function AdminPage() {
   const [error,    setError]    = useState('');
   const [loading,  setLoading]  = useState(false);
 
-  // Check if already authenticated in this session
   useEffect(() => {
     const saved = sessionStorage.getItem(SESSION_KEY);
     if (saved === 'true') setAuthed(true);
@@ -57,7 +56,6 @@ export default function AdminPage() {
 
   if (authed) return (
     <div>
-      {/* Logout bar */}
       <div style={{
         position: 'fixed', top: 0, right: 0, zIndex: 200,
         padding: '8px 16px',
@@ -80,29 +78,29 @@ export default function AdminPage() {
   return (
     <div style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: '#2c2c2a', fontFamily: "'DM Sans', system-ui, sans-serif",
+      background: '#0f0f1a', fontFamily: "'Manrope', system-ui, sans-serif",
       padding: 24,
     }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=DM+Sans:wght@300;400;500&display=swap');`}</style>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Manrope:wght@300;400;500;600&display=swap');`}</style>
 
       <div style={{
         width: '100%', maxWidth: 400,
-        background: '#fff9f4', borderRadius: 24,
-        padding: '48px 40px', boxShadow: '0 32px 80px rgba(0,0,0,0.4)',
+        background: '#ffffff', borderRadius: 24,
+        padding: '48px 40px', boxShadow: '0 32px 80px rgba(0,0,0,0.5)',
       }}>
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <div style={{
             width: 56, height: 56, borderRadius: '50%',
-            background: '#b85c38', margin: '0 auto 16px',
+            background: '#7c3aed', margin: '0 auto 16px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
             <Flower2 size={26} color="#fff" />
           </div>
-          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 300, color: '#2c2c2a', margin: '0 0 6px' }}>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 300, color: '#111827', margin: '0 0 6px' }}>
             YTB Admin
           </h1>
-          <p style={{ fontSize: 13, color: '#6b6b68', margin: 0 }}>
+          <p style={{ fontSize: 13, color: '#6b7280', margin: 0 }}>
             Teacher Training Control Panel
           </p>
         </div>
@@ -110,11 +108,11 @@ export default function AdminPage() {
         {/* Form */}
         <form onSubmit={handleLogin}>
           <div style={{ marginBottom: 20 }}>
-            <label style={{ display: 'block', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6b6b68', marginBottom: 8, fontWeight: 500 }}>
+            <label style={{ display: 'block', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6b7280', marginBottom: 8, fontWeight: 600 }}>
               Admin Password
             </label>
             <div style={{ position: 'relative' }}>
-              <div style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#c4b49e' }}>
+              <div style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }}>
                 <Lock size={15} />
               </div>
               <input
@@ -125,23 +123,23 @@ export default function AdminPage() {
                 autoFocus
                 style={{
                   width: '100%', padding: '11px 44px 11px 42px',
-                  border: `1.5px solid ${error ? '#dc2626' : '#e8ddd0'}`,
-                  borderRadius: 12, fontSize: 15, color: '#2c2c2a',
-                  background: '#faf7f2', outline: 'none',
+                  border: `1.5px solid ${error ? '#ef4444' : '#f0ede8'}`,
+                  borderRadius: 12, fontSize: 15, color: '#111827',
+                  background: '#f5f4f0', outline: 'none',
                   fontFamily: 'inherit', boxSizing: 'border-box',
-                  transition: 'border-color 0.15s',
+                  transition: 'border-color 0.2s ease',
                 }}
               />
               <button
                 type="button"
                 onClick={() => setShow(!show)}
-                style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#c4b49e', padding: 4 }}
+                style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af', padding: 4 }}
               >
                 {show ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>
             {error && (
-              <p style={{ fontSize: 12, color: '#dc2626', marginTop: 8 }}>{error}</p>
+              <p style={{ fontSize: 12, color: '#ef4444', marginTop: 8 }}>{error}</p>
             )}
           </div>
 
@@ -149,18 +147,19 @@ export default function AdminPage() {
             type="submit"
             disabled={loading || !password}
             style={{
-              width: '100%', padding: '13px 0', borderRadius: 12, border: 'none',
-              background: loading || !password ? '#c5d9c2' : '#4a6741',
-              color: '#fff', fontSize: 14, fontWeight: 500,
+              width: '100%', padding: '13px 0', borderRadius: 20, border: 'none',
+              background: loading || !password ? '#ddd6fe' : '#7c3aed',
+              color: loading || !password ? '#7c3aed' : '#fff',
+              fontSize: 14, fontWeight: 500,
               cursor: loading || !password ? 'not-allowed' : 'pointer',
-              fontFamily: 'inherit', transition: 'background 0.15s',
+              fontFamily: 'inherit', transition: 'background 0.2s ease',
             }}
           >
             {loading ? 'Verifying…' : 'Enter Admin Panel'}
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', fontSize: 11, color: '#c4b49e', marginTop: 24 }}>
+        <p style={{ textAlign: 'center', fontSize: 11, color: '#9ca3af', marginTop: 24 }}>
           Session expires when you close the browser tab.
         </p>
       </div>

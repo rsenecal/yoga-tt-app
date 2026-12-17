@@ -14,7 +14,7 @@ export const VideoPlayer = ({ url }: { url?: string }) => {
   if (!embedUrl) return null;
   return (
     <div className="mb-8">
-      <div className="flex items-center gap-2 mb-3" style={{ color: 'var(--terracotta)', fontWeight: 500, fontSize: 14 }}>
+      <div className="flex items-center gap-2 mb-3" style={{ color: 'var(--primary)', fontWeight: 500, fontSize: 14 }}>
         <Play size={16} fill="currentColor" />
         <span>Video Demonstration</span>
       </div>

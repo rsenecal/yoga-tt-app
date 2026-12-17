@@ -32,9 +32,9 @@ const CATEGORY_COLLECTIONS: Record<string, string> = {
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const T = {
-  charcoal: '#2c2c2a', midGray: '#6b6b68', lightGray: '#e8e6e0',
-  cream: '#faf7f2', warmWhite: '#fff9f4', sand: '#e8ddd0', sandDark: '#c4b49e',
-  sage: '#4a6741', sagePale: '#e8f0e6', sageMid: '#c5d9c2', sageLight: '#7a9e72',
+  charcoal: '#111827', midGray: '#6b7280', lightGray: '#f0ede8',
+  cream: '#f5f4f0', warmWhite: '#ffffff', sand: '#f0ede8', sandDark: '#9ca3af',
+  sage: '#7c3aed', sagePale: '#ede9fe', sageMid: '#ddd6fe', sageLight: '#7c3aed',
   terracotta: '#b85c38', terracottaLight: '#d4795a', terracottaPale: '#f5e8e2',
   green: '#15803d', greenPale: '#dcfce7', red: '#dc2626', redPale: '#fee2e2',
 };
@@ -360,7 +360,7 @@ const CategoriesTab = ({
             onClick={() => { setSubTab(t); setEditingId(null); setNewName(''); }}
             style={{
               flex: 1, padding: '7px 0', borderRadius: 7, border: 'none', cursor: 'pointer',
-              background: subTab === t ? T.charcoal : 'transparent',
+              background: subTab === t ? '#7c3aed' : 'transparent',
               color: subTab === t ? '#fff' : T.midGray,
               fontSize: 13, fontFamily: 'inherit', transition: 'all 0.15s',
               textTransform: 'capitalize',
@@ -1163,16 +1163,16 @@ export default function AdminPanel() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f5f4f0', fontFamily: "'DM Sans', system-ui, sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#f5f4f0', fontFamily: "'Manrope', system-ui, sans-serif" }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap');
         textarea, input, select { font-family: inherit; }
       `}</style>
 
       {/* Top nav */}
-      <div style={{ background: '#2c2c2a', padding: '0 32px' }}>
+      <div style={{ background: '#111827', padding: '0 32px' }}>
         <div style={{ maxWidth: 1000, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 14, height: 60 }}>
-          <div style={{ width: 32, height: 32, borderRadius: '50%', background: T.terracotta, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <BookOpen size={16} color="#fff" />
           </div>
           <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 17, color: '#fff' }}>YTB Admin</div>
@@ -1197,7 +1197,7 @@ export default function AdminPanel() {
             const active = activeTab === tab.id;
             return (
               <button key={tab.id} onClick={() => { setActiveTab(tab.id); setView('list'); setFormData({}); setEditingId(null); }}
-                style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, padding: '9px 0', borderRadius: 10, border: 'none', background: active ? T.charcoal : 'transparent', color: active ? '#fff' : T.midGray, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s' }}>
+                style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, padding: '9px 0', borderRadius: 10, border: 'none', background: active ? '#7c3aed' : 'transparent', color: active ? '#fff' : T.midGray, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s' }}>
                 <Icon size={14} />{tab.label}
               </button>
             );

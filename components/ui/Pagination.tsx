@@ -11,8 +11,8 @@ export const Pagination = ({
       <button
         onClick={() => setPage(Math.max(1, page - 1))}
         disabled={page === 1}
-        className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors disabled:opacity-30"
-        style={{ background: 'var(--warm-white)', border: '1px solid var(--sand)' }}
+        className="w-9 h-9 rounded-xl flex items-center justify-center transition-colors disabled:opacity-30"
+        style={{ background: 'var(--card)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
       >
         <ChevronLeft size={16} />
       </button>
@@ -20,11 +20,11 @@ export const Pagination = ({
         <button
           key={n}
           onClick={() => setPage(n)}
-          className="w-9 h-9 rounded-lg text-sm transition-all"
+          className="w-9 h-9 rounded-xl text-sm transition-all"
           style={{
-            background: page === n ? 'var(--sage)' : 'var(--warm-white)',
-            color:      page === n ? '#fff' : 'var(--charcoal)',
-            border:     page === n ? 'none' : '1px solid var(--sand)',
+            background: page === n ? 'var(--primary)' : 'var(--card)',
+            color:      page === n ? '#fff' : 'var(--text-primary)',
+            border:     page === n ? 'none' : '1px solid var(--border)',
             fontWeight: page === n ? 500 : 400,
           }}
         >
@@ -34,8 +34,8 @@ export const Pagination = ({
       <button
         onClick={() => setPage(Math.min(total, page + 1))}
         disabled={page === total}
-        className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors disabled:opacity-30"
-        style={{ background: 'var(--warm-white)', border: '1px solid var(--sand)' }}
+        className="w-9 h-9 rounded-xl flex items-center justify-center transition-colors disabled:opacity-30"
+        style={{ background: 'var(--card)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
       >
         <ChevronRight size={16} />
       </button>

@@ -26,7 +26,7 @@ export const PostureDetail = ({
     <div className="page-enter max-w-4xl mx-auto">
 
       {/* Hero image with overlay */}
-      <div className="relative overflow-hidden" style={{ aspectRatio: '1/1', width: '60%', margin: '0 auto' }}>
+      <div className="relative overflow-hidden" style={{ aspectRatio: '1/1', width: 'min(60%, 100%)', margin: '0 auto' }}>
         <Image
           src={posture.imageUrl || FALLBACKS.yoga}
           alt={posture.english_name}
@@ -34,7 +34,7 @@ export const PostureDetail = ({
           className="object-cover"
           priority
         />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(44,44,42,0.85) 0%, rgba(44,44,42,0.2) 60%, transparent 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(17,24,39,0.85) 0%, rgba(17,24,39,0.2) 60%, transparent 100%)' }} />
         {/* Top bar */}
         <div className="absolute top-0 left-0 right-0 flex items-center justify-between p-5">
           <BackButton onClick={onBack} label="Postures" />
@@ -62,7 +62,7 @@ export const PostureDetail = ({
       </div>
 
       {/* Tab navigation */}
-      <div style={{ display: 'flex', borderBottom: '1px solid var(--sand)', background: 'var(--warm-white)', position: 'sticky', top: 64, zIndex: 20 }}>
+      <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', background: 'var(--card)', position: 'sticky', top: 64, zIndex: 20 }}>
         {([
           { id: 'dialogue', label: 'Teaching Dialogue' },
           { id: 'alignment', label: 'Alignment' },
@@ -74,10 +74,10 @@ export const PostureDetail = ({
             style={{
               flex: 1, padding: '14px 8px', border: 'none', background: 'transparent',
               fontFamily: 'var(--font-body)', fontSize: 13, cursor: 'pointer',
-              color: activeTab === tab.id ? 'var(--terracotta)' : 'var(--mid-gray)',
-              borderBottom: activeTab === tab.id ? '2px solid var(--terracotta)' : '2px solid transparent',
+              color: activeTab === tab.id ? 'var(--primary)' : 'var(--text-secondary)',
+              borderBottom: activeTab === tab.id ? '2px solid var(--primary)' : '2px solid transparent',
               fontWeight: activeTab === tab.id ? 500 : 400,
-              transition: 'all 0.15s',
+              transition: 'all 0.2s ease',
               marginBottom: -1,
             }}
           >
@@ -95,8 +95,8 @@ export const PostureDetail = ({
             {posture.dialogue ? (
               <div>
                 <div className="flex items-center gap-2 mb-6">
-                  <div style={{ width: 3, height: 24, background: 'var(--terracotta)', borderRadius: 2, flexShrink: 0 }} />
-                  <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--mid-gray)' }}>
+                  <div style={{ width: 3, height: 24, background: 'var(--primary)', borderRadius: 2, flexShrink: 0 }} />
+                  <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
                     Teaching Script
                   </p>
                 </div>
@@ -112,23 +112,23 @@ export const PostureDetail = ({
                           fontSize: 22,
                           fontWeight: 300,
                           lineHeight: 1.8,
-                          color: 'var(--charcoal)',
+                          color: 'var(--text-primary)',
                           marginBottom: '1.5rem',
                           fontStyle: i === 0 ? 'italic' : 'normal',
                         }}>
-                          {i === 0 && <span style={{ color: 'var(--terracotta)', fontSize: 48, lineHeight: 0.5, verticalAlign: -16, marginRight: 4, fontFamily: 'Georgia, serif' }}>"</span>}
+                          {i === 0 && <span style={{ color: 'var(--accent)', fontSize: 48, lineHeight: 0.5, verticalAlign: -16, marginRight: 4, fontFamily: 'Georgia, serif' }}>"</span>}
                           {para.trim()}
                         </p>
                       ))}
                     </>
                   )}
-                  <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--sand)', fontFamily: 'var(--font-display)', fontSize: 16, fontStyle: 'italic', color: 'var(--mid-gray)' }}>
+                  <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--border)', fontFamily: 'var(--font-display)', fontSize: 16, fontStyle: 'italic', color: 'var(--text-secondary)' }}>
                     — {posture.english_name} · {posture.sanskrit_name}
                   </div>
                 </div>
               </div>
             ) : (
-              <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--mid-gray)' }}>
+              <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-secondary)' }}>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontStyle: 'italic' }}>No teaching dialogue added yet.</p>
               </div>
             )}
@@ -138,22 +138,22 @@ export const PostureDetail = ({
         {activeTab === 'alignment' && (
           <div className="page-enter" style={{ maxWidth: 680 }}>
             <div className="flex items-center gap-2 mb-6">
-              <div style={{ width: 3, height: 24, background: 'var(--sage)', borderRadius: 2, flexShrink: 0 }} />
-              <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--mid-gray)' }}>Alignment Cues</p>
+              <div style={{ width: 3, height: 24, background: 'var(--primary)', borderRadius: 2, flexShrink: 0 }} />
+              <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Alignment Cues</p>
             </div>
             {posture.alignment?.length > 0 ? (
               <ol style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {posture.alignment.map((cue, i) => (
-                  <li key={i} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', padding: '16px 20px', background: 'var(--warm-white)', border: '1px solid var(--sand)', borderRadius: 14 }}>
-                    <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 300, color: 'var(--sage-mid)', lineHeight: 1, flexShrink: 0, marginTop: 2 }}>
+                  <li key={i} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', padding: '16px 20px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 14, boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 300, color: 'var(--primary-muted)', lineHeight: 1, flexShrink: 0, marginTop: 2 }}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <p style={{ fontSize: 15, color: 'var(--charcoal)', lineHeight: 1.6, margin: 0 }}>{cue}</p>
+                    <p style={{ fontSize: 15, color: 'var(--text-primary)', lineHeight: 1.6, margin: 0 }}>{cue}</p>
                   </li>
                 ))}
               </ol>
             ) : (
-              <p style={{ color: 'var(--mid-gray)', fontStyle: 'italic' }}>No alignment cues added yet.</p>
+              <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>No alignment cues added yet.</p>
             )}
           </div>
         )}
@@ -163,21 +163,21 @@ export const PostureDetail = ({
             {posture.benefits && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <div style={{ width: 3, height: 24, background: 'var(--terracotta)', borderRadius: 2, flexShrink: 0 }} />
-                  <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--mid-gray)' }}>Benefits</p>
+                  <div style={{ width: 3, height: 24, background: 'var(--primary)', borderRadius: 2, flexShrink: 0 }} />
+                  <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Benefits</p>
                 </div>
-                <p style={{ fontSize: 15, color: 'var(--charcoal)', lineHeight: 1.8 }}>{posture.benefits}</p>
+                <p style={{ fontSize: 15, color: 'var(--text-primary)', lineHeight: 1.8 }}>{posture.benefits}</p>
               </div>
             )}
             {posture.key_muscles && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <div style={{ width: 3, height: 24, background: 'var(--sage)', borderRadius: 2, flexShrink: 0 }} />
-                  <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--mid-gray)' }}>Key Muscles</p>
+                  <div style={{ width: 3, height: 24, background: 'var(--primary)', borderRadius: 2, flexShrink: 0 }} />
+                  <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Key Muscles</p>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {posture.key_muscles.split(',').map(m => m.trim()).filter(Boolean).map(m => (
-                    <span key={m} style={{ background: 'var(--sage-pale)', color: 'var(--sage)', fontSize: 13, padding: '6px 14px', borderRadius: 20 }}>
+                    <span key={m} style={{ background: 'var(--primary-light)', color: 'var(--primary)', fontSize: 13, padding: '6px 14px', borderRadius: 20 }}>
                       {m}
                     </span>
                   ))}
@@ -199,7 +199,7 @@ export const PostureCard = ({
 }: { posture: Posture; onSelect: () => void; bookmarked: boolean; onBookmark: (e: React.MouseEvent) => void }) => (
   <div
     className="card-lift rounded-2xl overflow-hidden cursor-pointer"
-    style={{ background: 'var(--warm-white)', border: '1px solid var(--sand)' }}
+    style={{ background: 'var(--card)', border: '1px solid var(--border)', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}
     onClick={onSelect}
   >
     <div className="relative" style={{ aspectRatio: '1/1', width: '75%', margin: '12px auto 0' }}>
@@ -210,10 +210,10 @@ export const PostureCard = ({
         className="object-cover"
         sizes="(max-width: 640px) 100vw, 33vw"
       />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(44,44,42,0.5) 0%, transparent 60%)' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(17,24,39,0.5) 0%, transparent 60%)' }} />
       <div
         className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-xs"
-        style={{ background: 'rgba(44,44,42,0.6)', color: '#fff', backdropFilter: 'blur(4px)' }}
+        style={{ background: 'rgba(17,24,39,0.6)', color: '#fff', backdropFilter: 'blur(4px)' }}
       >
         {posture.category}
       </div>
@@ -223,13 +223,13 @@ export const PostureCard = ({
         <div className="min-w-0">
           <h3
             className="truncate"
-            style={{ fontFamily: 'var(--font-display)', fontSize: 18, color: 'var(--charcoal)', marginBottom: 1 }}
+            style={{ fontFamily: 'var(--font-display)', fontSize: 18, color: 'var(--text-primary)', marginBottom: 1 }}
           >
             {posture.english_name}
           </h3>
           <p
             className="truncate"
-            style={{ fontFamily: 'var(--font-display)', fontSize: 13, fontStyle: 'italic', color: 'var(--terracotta-light)' }}
+            style={{ fontFamily: 'var(--font-display)', fontSize: 13, fontStyle: 'italic', color: '#d4795a' }}
           >
             {posture.sanskrit_name}
           </p>
@@ -238,8 +238,8 @@ export const PostureCard = ({
           onClick={onBookmark}
           className="flex-shrink-0 p-1.5 rounded-lg transition-colors"
           style={{
-            color: bookmarked ? 'var(--terracotta)' : 'var(--sand-dark)',
-            background: bookmarked ? 'var(--terracotta-pale)' : 'transparent',
+            color: bookmarked ? 'var(--primary)' : 'var(--text-secondary)',
+            background: bookmarked ? 'var(--primary-light)' : 'transparent',
           }}
         >
           {bookmarked ? <BookmarkCheck size={17} /> : <Bookmark size={17} />}
@@ -253,13 +253,13 @@ export const PostureCard = ({
         return (
           <p style={{
             fontSize: 13,
-            color: 'var(--mid-gray)',
+            color: 'var(--text-secondary)',
             lineHeight: 1.5,
             display: '-webkit-box',
             WebkitLineClamp: 2,
             WebkitBoxOrient: 'vertical' as const,
             overflow: 'hidden',
-            borderTop: '1px solid var(--light-gray)',
+            borderTop: '1px solid var(--border)',
             paddingTop: 8,
             marginTop: 4,
           }}>
@@ -328,29 +328,29 @@ export const PosturesPage = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontStyle: 'italic', fontWeight: 300, color: 'var(--charcoal)', marginBottom: 4 }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontStyle: 'italic', fontWeight: 300, color: 'var(--text-primary)', marginBottom: 4 }}>
             Postures
           </h1>
-          <p style={{ fontSize: 13, color: 'var(--mid-gray)' }}>
+          <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
             {postures.length} postures · {bookmarked.size} saved
           </p>
         </div>
         {/* Mobile search */}
         <div className="relative sm:hidden">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--sand-dark)' }} />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-secondary)' }} />
           <input
             type="text"
             placeholder="Search postures…"
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="pl-8 pr-4 py-2 rounded-full text-sm outline-none w-full"
-            style={{ background: 'var(--cream)', border: '1px solid var(--sand)', fontFamily: 'var(--font-body)' }}
+            style={{ background: 'var(--bg)', border: '1px solid var(--border)', fontFamily: 'var(--font-body)', color: 'var(--text-primary)' }}
           />
         </div>
       </div>
 
       {/* Category chips */}
-      <div className="flex flex-wrap gap-2 mb-6">
+      <div className="chip-scroll md:flex-wrap mb-6">
         {allCatNames.map(cat => (
           <CategoryChip
             key={cat}
@@ -365,8 +365,8 @@ export const PosturesPage = ({
       {bookmarkedList.length > 0 && category === 'All' && !search && (
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-4">
-            <Star size={15} style={{ color: 'var(--terracotta)' }} />
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, color: 'var(--charcoal)', fontStyle: 'italic' }}>
+            <Star size={15} style={{ color: 'var(--accent)' }} />
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, color: 'var(--text-primary)', fontStyle: 'italic' }}>
               Your bookmarks
             </h2>
           </div>
@@ -381,29 +381,29 @@ export const PosturesPage = ({
               />
             ))}
           </div>
-          <div style={{ height: 1, background: 'var(--sand)', margin: '24px 0' }} />
+          <div style={{ height: 1, background: 'var(--border)', margin: '24px 0' }} />
         </div>
       )}
 
       {/* Grouped view — All + no search */}
       {showGrouped ? (
         groups.length === 0 ? (
-          <div className="text-center py-20 rounded-2xl" style={{ background: 'var(--warm-white)', border: '1px dashed var(--sand-dark)' }}>
-            <Filter size={40} style={{ color: 'var(--sand-dark)', margin: '0 auto 12px' }} />
-            <p style={{ color: 'var(--mid-gray)', fontSize: 15 }}>No postures added yet.</p>
+          <div className="text-center py-20 rounded-2xl" style={{ background: 'var(--card)', border: '1px dashed var(--border-strong)' }}>
+            <Filter size={40} style={{ color: 'var(--text-secondary)', margin: '0 auto 12px' }} />
+            <p style={{ color: 'var(--text-secondary)', fontSize: 15 }}>No postures added yet.</p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
             {groups.map(group => (
               <div key={group.category}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontStyle: 'italic', fontWeight: 300, color: 'var(--charcoal)', margin: 0 }}>
+                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontStyle: 'italic', fontWeight: 300, color: 'var(--text-primary)', margin: 0 }}>
                     {group.category}
                   </h2>
-                  <span style={{ fontSize: 12, color: 'var(--mid-gray)', background: 'var(--sand)', borderRadius: 20, padding: '2px 10px' }}>
+                  <span style={{ fontSize: 12, color: 'var(--primary)', background: 'var(--primary-light)', borderRadius: 20, padding: '2px 10px' }}>
                     {group.items.length}
                   </span>
-                  <div style={{ flex: 1, height: 1, background: 'var(--sand)' }} />
+                  <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
                 </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {group.items.map(p => (
@@ -424,9 +424,9 @@ export const PosturesPage = ({
         /* Flat filtered/search view with pagination */
         <>
           {paginated.length === 0 ? (
-            <div className="text-center py-20 rounded-2xl" style={{ background: 'var(--warm-white)', border: '1px dashed var(--sand-dark)' }}>
-              <Filter size={40} style={{ color: 'var(--sand-dark)', margin: '0 auto 12px' }} />
-              <p style={{ color: 'var(--mid-gray)', fontSize: 15 }}>No postures match your search.</p>
+            <div className="text-center py-20 rounded-2xl" style={{ background: 'var(--card)', border: '1px dashed var(--border-strong)' }}>
+              <Filter size={40} style={{ color: 'var(--text-secondary)', margin: '0 auto 12px' }} />
+              <p style={{ color: 'var(--text-secondary)', fontSize: 15 }}>No postures match your search.</p>
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

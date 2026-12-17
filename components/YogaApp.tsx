@@ -1,12 +1,14 @@
 'use client';
 
 import { useState, useMemo, useEffect, useCallback } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { getAnatomyTopics, getPhilosophyTopics, getPostures, getTeamMembers } from '@/lib/fetchData';
 import { POSTURES_PER_PAGE } from '@/lib/constants';
 import type { AnatomyCard, PhilosophyCard, Posture, TeamMember, Module, CategoryItem, TrainingInfo } from '@/lib/types';
 
 import { Sidebar } from '@/components/layout/Sidebar';
 import { TopBar } from '@/components/layout/TopBar';
+import { BottomTabBar } from '@/components/layout/BottomTabBar';
 import { LoadingSplash } from '@/components/layout/LoadingSplash';
 import { HomePage } from '@/components/pages/HomePage';
 import { TeamPage } from '@/components/pages/TeamPage';
@@ -32,6 +34,7 @@ function getOrCreateDeviceId(): string {
 export default function YogaApp() {
   const [page,             setCurrentPage]    = useState('home');
   const [mobileOpen,       setMobileOpen]     = useState(false);
+  const [theme,            setTheme]          = useState<'light' | 'dark'>('light');
 
   // Content
   const [anatomyCards,     setAnatomyCards]   = useState<AnatomyCard[]>([]);
@@ -61,6 +64,19 @@ export default function YogaApp() {
 
   // Philosophy state
   const [selectedPhil,     setSelectedPhil]  = useState<PhilosophyCard | null>(null);
+
+  // Sync theme from DOM on mount
+  useEffect(() => {
+    const current = document.documentElement.getAttribute('data-theme');
+    if (current === 'dark') setTheme('dark');
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  }, [theme]);
 
   // Safe fetch helper — returns null on non-JSON responses
   const safeFetch = async (url: string, options?: RequestInit) => {
@@ -211,8 +227,26 @@ export default function YogaApp() {
     postures:   'Postures',
   };
 
+  const themeToggle = (
+    <button
+      onClick={toggleTheme}
+      className="flex items-center justify-center rounded-full transition-colors"
+      style={{
+        width: 36, height: 36,
+        background: 'var(--bg)',
+        border: '1px solid var(--border)',
+        color: 'var(--text-secondary)',
+        cursor: 'pointer',
+        flexShrink: 0,
+      }}
+      aria-label="Toggle theme"
+    >
+      {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+    </button>
+  );
+
   return (
-    <div className="flex min-h-screen" style={{ background: 'var(--cream)' }}>
+    <div className="flex min-h-screen" style={{ background: 'var(--bg)' }}>
       <Sidebar
         currentPage={page}
         navigateTo={navigateTo}
@@ -229,9 +263,10 @@ export default function YogaApp() {
           showSearch={(page === 'postures' && !selectedPosture) || (page === 'anatomy' && !selectedAnatomy) || (page === 'philosophy' && !selectedPhil)}
           mobileOpen={mobileOpen}
           setMobileOpen={setMobileOpen}
+          rightSlot={themeToggle}
         />
 
-        <main className="flex-1" style={{ background: 'var(--cream)' }}>
+        <main className="flex-1 pb-20 md:pb-0" style={{ background: 'var(--bg)' }}>
           {page === 'home' && (
             <HomePage
               navigateTo={navigateTo}
@@ -306,6 +341,8 @@ export default function YogaApp() {
             />
           )}
         </main>
+
+        <BottomTabBar currentPage={page} navigateTo={navigateTo} />
       </div>
     </div>
   );

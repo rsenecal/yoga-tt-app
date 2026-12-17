@@ -36,11 +36,11 @@ export const HomePage = ({
       {/* Hero banner */}
       <div
         className="relative rounded-2xl overflow-hidden mb-8 p-8 md:p-12"
-        style={{ background: 'var(--charcoal)', minHeight: 240 }}
+        style={{ background: '#111827', minHeight: 240 }}
       >
         {/* Decorative blobs */}
-        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '45%', background: 'var(--sage)', opacity: 0.1, clipPath: 'ellipse(75% 90% at 80% 50%)' }} />
-        <div style={{ position: 'absolute', bottom: -40, left: -40, width: 200, height: 200, background: 'var(--terracotta)', opacity: 0.06, borderRadius: '50%' }} />
+        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '45%', background: 'var(--primary)', opacity: 0.15, clipPath: 'ellipse(75% 90% at 80% 50%)' }} />
+        <div style={{ position: 'absolute', bottom: -40, left: -40, width: 200, height: 200, background: 'var(--accent)', opacity: 0.08, borderRadius: '50%' }} />
 
         <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
 
@@ -62,13 +62,13 @@ export const HomePage = ({
 
           {/* Tagline */}
           {tagline && (
-            <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--terracotta-light)', marginBottom: 8 }}>
+            <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#d4795a', marginBottom: 8 }}>
               {tagline}
             </p>
           )}
 
           {/* Training name */}
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 38, fontWeight: 300, color: '#fff', lineHeight: 1.15, marginBottom: description ? 12 : 24 }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 5vw, 38px)', fontWeight: 300, color: '#fff', lineHeight: 1.15, marginBottom: description ? 12 : 24 }}>
             {trainingName.includes(' ') ? (
               <>
                 {trainingName.split(' ').slice(0, -1).join(' ')}<br />
@@ -90,7 +90,7 @@ export const HomePage = ({
               <button
                 onClick={() => navigateTo('teaching')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full transition-opacity hover:opacity-90"
-                style={{ background: 'var(--terracotta)', color: '#fff', fontSize: 13, fontFamily: 'var(--font-body)', border: 'none', cursor: 'pointer' }}
+                style={{ background: 'var(--primary)', color: '#fff', fontSize: 13, fontFamily: 'var(--font-body)', border: 'none', cursor: 'pointer' }}
               >
                 <Play size={13} fill="currentColor" />
                 Continue learning
@@ -103,7 +103,7 @@ export const HomePage = ({
             <button
               onClick={() => navigateTo('postures')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full transition-opacity hover:opacity-90"
-              style={{ background: 'var(--terracotta)', color: '#fff', fontSize: 13, fontFamily: 'var(--font-body)', border: 'none', cursor: 'pointer' }}
+              style={{ background: 'var(--primary)', color: '#fff', fontSize: 13, fontFamily: 'var(--font-body)', border: 'none', cursor: 'pointer' }}
             >
               <BookOpen size={13} />
               {totalModules === 0 ? 'Browse postures' : 'All modules complete!'}
@@ -123,43 +123,43 @@ export const HomePage = ({
           <div
             key={i}
             className="rounded-xl p-5 text-center"
-            style={{ background: 'var(--warm-white)', border: '1px solid var(--sand)' }}
+            style={{ background: 'var(--card)', border: '1px solid var(--border)', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}
           >
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 300, color: 'var(--charcoal)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 300, color: 'var(--text-primary)' }}>
               {s.num}
             </div>
-            <div style={{ fontSize: 12, color: 'var(--mid-gray)', marginTop: 2 }}>{s.label}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* Section nav cards */}
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontStyle: 'italic', color: 'var(--charcoal)', marginBottom: 20 }}>
+      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontStyle: 'italic', color: 'var(--text-primary)', marginBottom: 20 }}>
         Explore the curriculum
       </h2>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {NAV_ITEMS.slice(1).map(item => {
           const Icon = item.icon;
           const colors: Record<string, { bg: string; accent: string }> = {
-            team:       { bg: '#f0f5ef', accent: 'var(--sage)' },
-            anatomy:    { bg: 'var(--sage-pale)', accent: 'var(--sage)' },
-            philosophy: { bg: 'var(--terracotta-pale)', accent: 'var(--terracotta)' },
-            teaching:   { bg: '#f0eefc', accent: '#7a77cc' },
-            postures:   { bg: '#faf0e8', accent: 'var(--terracotta-light)' },
+            team:       { bg: 'var(--primary-light)', accent: 'var(--primary)' },
+            anatomy:    { bg: 'var(--primary-light)', accent: 'var(--primary)' },
+            philosophy: { bg: 'var(--accent-light)',  accent: 'var(--accent)' },
+            teaching:   { bg: 'var(--primary-light)', accent: 'var(--primary)' },
+            postures:   { bg: 'var(--accent-light)',  accent: 'var(--accent)' },
           };
-          const c = colors[item.id] || { bg: 'var(--cream)', accent: 'var(--sage)' };
+          const c = colors[item.id] || { bg: 'var(--card)', accent: 'var(--primary)' };
           return (
             <button
               key={item.id}
               onClick={() => navigateTo(item.id)}
               className="card-lift flex flex-col items-start p-6 rounded-2xl text-left"
-              style={{ background: c.bg, border: `1px solid ${c.bg}`, cursor: 'pointer', fontFamily: 'var(--font-body)' }}
+              style={{ background: c.bg, border: '1px solid var(--border)', cursor: 'pointer', fontFamily: 'var(--font-body)' }}
             >
               <Icon size={28} style={{ color: c.accent, marginBottom: 14 }} />
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, color: 'var(--charcoal)', marginBottom: 4 }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, color: 'var(--text-primary)', marginBottom: 4 }}>
                 {item.label}
               </div>
-              <div style={{ fontSize: 12, color: 'var(--mid-gray)', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <div style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 4 }}>
                 Explore <ChevronRight size={12} />
               </div>
             </button>
